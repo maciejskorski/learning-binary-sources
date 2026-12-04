@@ -1,6 +1,6 @@
 # 🎲 Learning Finite-Memory Binary Sources
 
-Code and supplementary material for the paper **"Learning Finite-Memory Binary Sources"** (anonymous submission).
+Supplementary material for the paper **"Learning Finite-Memory Binary Sources"**.
 
 ## ❓ The question
 
