@@ -4,15 +4,15 @@ Code and supplementary material for the paper **"Learning Finite-Memory Binary S
 
 ## ❓ The question
 
-How many bits of one trajectory are needed to estimate **every** transition probability of an order-$d$ binary source to relative accuracy $\gamma$ with confidence $1-\delta$, when each next-bit probability is within $\epsilon$ of $1/2$?
+How many bits of one trajectory are needed to estimate **every** transition probability of an order $d$ binary source to relative accuracy $\gamma$ with confidence $1-\delta$, when each next-bit probability is within $\epsilon$ of $1/2$?
 
 ## 🎯 The answer
 
 $$
-n \;\asymp_\epsilon\; \bigl(\tfrac12-\epsilon\bigr)^{-d}\cdot\gamma^{-2}\cdot\bigl(\log d+\log\tfrac1\delta\bigr)
+n  \asymp_\epsilon \bigl(\tfrac12-\epsilon\bigr)^{-d}\cdot\gamma^{-2}\cdot\bigl(\log d+\log\tfrac1\delta\bigr)
 $$
 
-- The cost is driven by the **rarest** $d$-bit window, which is seen only about once in $(\tfrac12-\epsilon)^{-d}$ steps.
+- The cost is driven by the **rarest** window of $d$ bits, which is seen only about once in $(\tfrac12-\epsilon)^{-d}$ steps.
 - Accuracy costs $\gamma^{-2}$, as for a single coin.
 - Estimating all $2^d$ transitions at once costs only $\log d$, not $d$.
 - The upper bound holds for $\epsilon<3/10$, the lower bound for all $\epsilon<1/2$.
