@@ -1,12 +1,12 @@
-# Learning Finite-Memory Binary Sources
+# 🎲 Learning Finite-Memory Binary Sources
 
 Code and supplementary material for the paper **"Learning Finite-Memory Binary Sources"** (anonymous submission).
 
-## The question
+## ❓ The question
 
 How many bits of one trajectory are needed to estimate **every** transition probability of an order-$d$ binary source to relative accuracy $\gamma$ with confidence $1-\delta$, when each next-bit probability is within $\epsilon$ of $1/2$?
 
-## The answer
+## 🎯 The answer
 
 $$
 n \;\asymp_\epsilon\; \bigl(\tfrac12-\epsilon\bigr)^{-d}\cdot\gamma^{-2}\cdot\bigl(\log d+\log\tfrac1\delta\bigr)
@@ -18,14 +18,14 @@ $$
 - The upper bound holds for $\epsilon<3/10$, the lower bound for all $\epsilon<1/2$.
 - No mixing time or spectral gap is needed.
 
-## Why it works
+## 💡 Why it works
 
 1. **Overlap of coins.** Two starts of the chain can be merged quickly because their next $d$ bits overlap; we compute this overlap sharply, and independent coins turn out to be the worst case.
 2. **Waiting for the first visit.** The expected wait for a window is at most a constant times its mean return time, uniformly in $d$, exactly when $\epsilon<3/10$. Above that, a chain with two "sticky" regions shows the wait can blow up.
 3. **Many visits to all windows.** Window frequencies are no more spread out than those of independent biased coins, so the union over all windows costs only $\log d$.
 4. **Lower bound.** Two sources that differ in one rare transition are hard to tell apart; hiding the change among about $d$ equally rare windows forces the $\log d$ term.
 
-## Application: are published traces long enough?
+## 🔐 Application: are published traces long enough?
 
 Setting: $d=8$, $\epsilon=0.05$, confidence $0.99$, a trace of $10^6$ bits.
 
@@ -34,11 +34,11 @@ Setting: $d=8$, $\epsilon=0.05$, confidence $0.99$, a trace of $10^6$ bits.
 - A 1% target needs at least $2.3\times10^7$ bits.
 - To resolve the min-entropy rate to $0.01$ bit, any method needs about $2^d\eta^{-2}\ln(1/\delta)$ bits, here about $1.2\times10^7$.
 
-## Larger alphabets
+## 🔤 Larger alphabets
 
 With $m\ge3$ symbols the necessary length grows like $m^{d+1}\gamma^{-2}\log(1/\delta)$. A block argument gives an upper bound of order $b^{-(d+1)}\gamma^{-2}\cdot d\cdot\log(m^{d+1}/\delta)$, where $b$ is the smallest allowed transition probability. Both bounds are exponential in $d$ but they do not match; the sharp rate is open.
 
-## Repository
+## 📁 Repository
 
 ```
 appendix.pdf   supplementary appendices (proofs, additional results, larger alphabets)
@@ -62,6 +62,6 @@ wolframscript -file scripts/certify-logd.wl
 
 Requires `wolframscript` (Wolfram Engine or Mathematica).
 
-## Citation
+## 📖 Citation
 
 Anonymous during review.
